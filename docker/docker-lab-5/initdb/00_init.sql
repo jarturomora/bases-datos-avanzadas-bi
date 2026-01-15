@@ -2,7 +2,9 @@
 -- Crea extensión MADlib y el esquema estrella del laboratorio.
 -- Nota: este script se ejecuta automáticamente al inicializar el contenedor (solo la primera vez).
 
-CREATE EXTENSION IF NOT EXISTS madlib;
+\connect retail_dw
+
+CREATE EXTENSION IF NOT EXISTS plpython3u;
 
 -- Dimensiones
 CREATE TABLE IF NOT EXISTS dim_cliente (
