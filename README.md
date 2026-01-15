@@ -9,3 +9,5 @@ Este material está disponible libremente, bajo la responsabilidad exclusiva de 
 ## Temas
 
 * [Laboratorio 2: Optimización Paralela de Cálculo de Rutas Dinámicas en Flotas de VehículosOptimización Paralela de Cálculo de Rutas Dinámicas en Flotas de Vehículos](docker/docker-lab-2/README.md)
+
+* [Laboratorio 5: Machine Learning *In-Database* con PostgreSQL y MADlib](docker/docker-lab-5/README.md)
