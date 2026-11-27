@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: lab02-postgres
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_DB: vetlab_db
+      POSTGRES_USER: vetlab
+      POSTGRES_PASSWORD: vetlab
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../sql:/lab/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vetlab -d vetlab_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  pgadmin:
+    image: dpage/pgadmin4:9.19
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:5050:80"
+    environment:
+      # La imagen requiere estos valores para inicializarse en modo escritorio.
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: vetlab-local
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+      PGADMIN_DISABLE_POSTFIX: "1"
+      PGPASS_FILE: /pgadmin4/lab02.pgpass
+    volumes:
+      - ./pgadmin/servers.json:/pgadmin4/servers.json:ro
+      - ./pgadmin/pgpass:/pgadmin4/lab02.pgpass:ro
+
+volumes:
+  postgres_data:
