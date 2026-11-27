@@ -1,0 +1,28 @@
+<!ELEMENT hospitales (paciente+)>
+
+<!ELEMENT paciente (datos_personales, historial_medico+)>
+<!ATTLIST paciente
+    id_paciente NMTOKEN #REQUIRED
+>
+
+<!ELEMENT datos_personales (nombre, edad, genero)>
+<!ELEMENT nombre (#PCDATA)>
+<!ELEMENT edad (#PCDATA)>
+<!ELEMENT genero (#PCDATA)>
+
+<!ELEMENT historial_medico (diagnostico+)>
+<!ELEMENT diagnostico (fecha, enfermedad, tratamiento)>
+<!ATTLIST diagnostico
+    nivel_urgencia (baja|media|alta) #REQUIRED
+>
+<!ELEMENT fecha (#PCDATA)>
+<!ELEMENT enfermedad (#PCDATA)>
+
+<!-- Entidad parametrizada reutilizable para los medicamentos admitidos. -->
+<!ENTITY % medicamentos "paracetamol | ibuprofeno | amoxicilina | loratadina">
+
+<!ELEMENT tratamiento (#PCDATA | %medicamentos;)*>
+<!ELEMENT paracetamol (#PCDATA)>
+<!ELEMENT ibuprofeno (#PCDATA)>
+<!ELEMENT amoxicilina (#PCDATA)>
+<!ELEMENT loratadina (#PCDATA)>

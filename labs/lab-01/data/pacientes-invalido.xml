@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hospitales SYSTEM "hospitales.dtd">
+<hospitales>
+    <paciente>
+        <datos_personales>
+            <nombre>Ana Torres Vega</nombre>
+            <edad>58</edad>
+            <genero>femenino</genero>
+        </datos_personales>
+        <historial_medico>
+            <diagnostico nivel_urgencia="critica">
+                <fecha>2026-11-20</fecha>
+                <enfermedad>Hipertensión aguda</enfermedad>
+                <tratamiento>
+                    Administrar <loratadina>10 mg una vez al día</loratadina>.
+                </tratamiento>
+            </diagnostico>
+        </historial_medico>
+    </paciente>
+</hospitales>

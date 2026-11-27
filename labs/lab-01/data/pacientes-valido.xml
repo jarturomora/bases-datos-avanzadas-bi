@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hospitales SYSTEM "hospitales.dtd" [
+    <!ENTITY % medicamentos "paracetamol | ibuprofeno | amoxicilina | loratadina">
+]>
+<hospitales>
+    <paciente id_paciente="HOSP-MAD-2026">
+        <datos_personales>
+            <nombre>María García López</nombre>
+            <edad>62</edad>
+            <genero>femenino</genero>
+        </datos_personales>
+        <historial_medico>
+            <diagnostico nivel_urgencia="alta">
+                <fecha>2026-10-18</fecha>
+                <enfermedad>Neumonía bacteriana</enfermedad>
+                <tratamiento>
+                    Administrar <amoxicilina>500 mg cada 8 horas</amoxicilina> durante 7 días.
+                </tratamiento>
+            </diagnostico>
+            <diagnostico nivel_urgencia="media">
+                <fecha>2026-11-02</fecha>
+                <enfermedad>Dolor muscular</enfermedad>
+                <tratamiento>
+                    Tomar <ibuprofeno>400 mg cada 8 horas</ibuprofeno> si persiste el dolor.
+                </tratamiento>
+            </diagnostico>
+        </historial_medico>
+    </paciente>
+    <paciente id_paciente="HOSP-BAR-2026">
+        <datos_personales>
+            <nombre>Carlos Ruiz Martín</nombre>
+            <edad>45</edad>
+            <genero>masculino</genero>
+        </datos_personales>
+        <historial_medico>
+            <diagnostico nivel_urgencia="baja">
+                <fecha>2026-11-15</fecha>
+                <enfermedad>Fiebre leve</enfermedad>
+                <tratamiento>
+                    Administrar <paracetamol>500 mg cada 6 horas</paracetamol> según necesidad.
+                </tratamiento>
+            </diagnostico>
+        </historial_medico>
+    </paciente>
+</hospitales>
