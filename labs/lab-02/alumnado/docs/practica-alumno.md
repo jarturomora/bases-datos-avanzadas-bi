@@ -127,7 +127,8 @@ flowchart LR
 ```
 
 1. Predice el tipo de acceso sin un índice sobre `chip`.
-2. Ejecuta la consulta y conserva el plan completo:
+2. Ejecuta la consulta y conserva el plan completo. Ejecuta también el
+   `SELECT` sin `EXPLAIN` y guarda las filas para compararlas después.
 
 ```sql
 EXPLAIN (ANALYZE, BUFFERS)
@@ -136,7 +137,8 @@ SELECT * FROM vetlab.visita WHERE chip = 1500;
 
 3. Crea un índice B-tree llamado `idx_visita_chip` sobre `vetlab.visita(chip)`.
 4. Ejecuta `ANALYZE vetlab.visita;` y repite exactamente la consulta.
-5. Verifica además que ambas ejecuciones devuelven el mismo conjunto de filas.
+5. Ejecuta de nuevo el `SELECT` sin `EXPLAIN` y verifica que devuelve el mismo
+   conjunto de filas. El orden puede variar.
 
 | Métrica | Antes | Después |
 |---|---|---|
@@ -200,7 +202,7 @@ SELECT pg_backend_pid();
 Los valores deben ser distintos. Abre
 `sql/03_concurrencia_sesion_a.sql` y
 `sql/04_concurrencia_sesion_b.sql`, pero **nunca ejecutes los archivos completos**.
-Alterna las ventanas siguiendo cada paso.
+Alterna las ventanas siguiendo los números de paso de cada ronda.
 
 ```mermaid
 sequenceDiagram
@@ -214,11 +216,11 @@ sequenceDiagram
 
 ### Ronda 1: READ COMMITTED
 
-Antes de empezar, deja el medicamento 1 en su estado inicial dentro de una
-transacción confirmada.
+Empieza con ambas sesiones fuera de transacción.
 
 | Paso | Sesión A | Sesión B |
 |---:|---|---|
+| 0 | Restablece el precio inicial y confirma la transacción | |
 | 1 | `BEGIN;` | |
 | 2 | Cambia a 40 el precio del medicamento 1 | |
 | 3 | | `BEGIN ISOLATION LEVEL READ COMMITTED;` |
@@ -229,8 +231,8 @@ transacción confirmada.
 
 ### Ronda 2: REPEATABLE READ
 
-Restablece primero el estado inicial en una transacción confirmada. Repite la
-misma secuencia, sustituyendo únicamente el paso 3 por:
+Repite los pasos 0 a 7, usando los bloques de la segunda ronda. En el paso 3
+ejecuta:
 
 ```sql
 BEGIN ISOLATION LEVEL REPEATABLE READ;

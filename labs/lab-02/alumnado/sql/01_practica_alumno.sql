@@ -23,13 +23,19 @@ FROM vetlab.mascota_part
 WHERE clinica = 'Lleida';
 
 -- ACTIVIDAD 2 · ÍNDICES Y PLANES
+-- Antes del índice, guarda el plan y las filas por separado.
 EXPLAIN (ANALYZE, BUFFERS)
+SELECT * FROM vetlab.visita WHERE chip = 1500;
+
 SELECT * FROM vetlab.visita WHERE chip = 1500;
 
 -- TODO 5: crea idx_visita_chip, un índice B-tree sobre visita(chip).
 -- TODO 6: actualiza las estadísticas de vetlab.visita.
 
 EXPLAIN (ANALYZE, BUFFERS)
+SELECT * FROM vetlab.visita WHERE chip = 1500;
+
+-- Compara el conjunto de filas con el resultado previo al índice.
 SELECT * FROM vetlab.visita WHERE chip = 1500;
 
 -- ACTIVIDAD 3 · TRANSACCIONES

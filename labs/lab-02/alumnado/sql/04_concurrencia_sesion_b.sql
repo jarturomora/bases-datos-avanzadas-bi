@@ -1,35 +1,41 @@
 -- CONEXIÓN B. No ejecutes el archivo completo: usa un bloque cuando lo indique
 -- la tabla de pasos de la práctica y alterna con la conexión A.
 
--- B0 · El PID debe ser distinto del mostrado en A.
+-- Antes de las rondas: comprueba que el PID difiere del de A.
 SELECT pg_backend_pid() AS sesion_b;
 
--- Ronda READ COMMITTED · B1, después de que A ejecute UPDATE.
+-- RONDA 1 · READ COMMITTED
+
+-- Paso 3 · Después del UPDATE de A (paso 2).
 BEGIN ISOLATION LEVEL READ COMMITTED;
 
--- B2: primera observación.
+-- Paso 4 · Primera lectura. Pasa a A para el paso 5.
 SELECT precio
 FROM vetlab.medicamento
 WHERE id_medicamento = 1;
 
--- Espera al COMMIT de A. B3: segunda observación y cierre.
+-- Paso 6 · Segunda lectura, después del COMMIT de A (paso 5).
 SELECT precio
 FROM vetlab.medicamento
 WHERE id_medicamento = 1;
+
+-- Paso 7 · Cierra la transacción.
 COMMIT;
 
--- Espera a que A restablezca el precio y confirme la transacción.
+-- RONDA 2 · REPEATABLE READ
 
--- Ronda REPEATABLE READ · B4, después del segundo UPDATE de A.
+-- Paso 3 · Después del UPDATE de A (paso 2 de esta ronda).
 BEGIN ISOLATION LEVEL REPEATABLE READ;
 
--- B5: primera observación.
+-- Paso 4 · Primera lectura. Pasa a A para el paso 5.
 SELECT precio
 FROM vetlab.medicamento
 WHERE id_medicamento = 1;
 
--- Espera al segundo COMMIT de A. B6: segunda observación y cierre.
+-- Paso 6 · Segunda lectura, después del COMMIT de A (paso 5).
 SELECT precio
 FROM vetlab.medicamento
 WHERE id_medicamento = 1;
+
+-- Paso 7 · Cierra la transacción.
 COMMIT;

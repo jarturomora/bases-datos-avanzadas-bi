@@ -7,7 +7,6 @@ Toulouse y Oporto.
 ## Contenido
 
 - [Práctica del alumnado](docs/practica-alumno.md).
-- [PDF para compartir](docs/practica-alumno.pdf).
 - `sql/00_inicializacion.sql`: crea el esquema y los datos reproducibles.
 - `sql/01_practica_alumno.sql`: bloques de partida con huecos para completar.
 - `sql/03_concurrencia_sesion_a.sql`: bloques para la conexión A.
@@ -33,6 +32,11 @@ docker compose ps
 pgAdmin arranca automáticamente cuando PostgreSQL está listo. Abre
 [pgAdmin en el navegador](http://127.0.0.1:5050). La interfaz y la conexión
 preconfigurada están disponibles sin introducir credenciales.
+
+Si ya arrancaste una versión anterior del laboratorio, ejecuta
+`docker compose -p docker down` desde esta carpeta antes de volver a
+arrancar. El volumen anterior se conserva y el proyecto `lab02` usa un
+volumen propio. Inicializa los datos en el nuevo proyecto.
 
 ## Usar pgAdmin
 
