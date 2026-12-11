@@ -10,3 +10,4 @@ Este material está disponible libremente, bajo la responsabilidad exclusiva de 
 
 * [Laboratorio 1: Sistema de Intercambio de Datos Médicos entre Hospitales](labs/lab-01/README.md)
 * [Laboratorio 2: Administración y Optimización con PostgreSQL](labs/lab-02/README.md)
+* [Laboratorio 3: Procesamiento transaccional y recuperación en sistemas bancarios](labs/lab-03/README.md)
